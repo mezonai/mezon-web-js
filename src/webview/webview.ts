@@ -5,6 +5,10 @@ import {
   MezonEventHandler,
   MezonAppEvent,
   MezonWebViewEvent,
+  SendTokenEventData,
+  SendBotIdEventData,
+  RoomEventData,
+  ToggleMicrophoneEventData,
 } from './types';
 import {
   sessionStorageGet,
@@ -28,7 +32,7 @@ export class MezonWebView implements IMezonWebView {
   //#region Public methods
   public postEvent<T>(
     eventType: string,
-    eventData: T,
+    eventData: T | SendTokenEventData | SendBotIdEventData | RoomEventData | ToggleMicrophoneEventData,
     callback: Function
   ): void {
     if (!callback) {

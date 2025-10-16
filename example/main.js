@@ -1,9 +1,10 @@
-import './style.css';
-import javascriptLogo from './javascript.svg';
-import viteLogo from '/vite.svg';
-import { setupCounter } from './counter.js';
+import "./style.css";
+import javascriptLogo from "./javascript.svg";
+import viteLogo from "/vite.svg";
+import { MezonWebViewEvent, MezonAppEvent } from "../src/webview/types";
+import { setupCounter } from "./counter.js";
 
-document.querySelector('#app').innerHTML = `
+document.querySelector("#app").innerHTML = `
   <div>
     <a href="https://vite.dev" target="_blank">
       <img src="${viteLogo}" class="logo" alt="Vite logo" />
@@ -21,11 +22,18 @@ document.querySelector('#app').innerHTML = `
   </div>
 `;
 
-window.Mezon.WebView.postEvent('PING', { message: 'Hello Mezon!' });
-window.Mezon.WebView.onEvent('PONG', () => {
-  console.log('Hello Mezon Again!');
+window.Mezon.WebView.postEvent(MezonWebViewEvent.PING);
+window.Mezon.WebView.onEvent(MezonWebViewEvent.PONG, (event, eventData) => {
+  console.log("Event:", event);
+  console.log("EventData:", eventData);
 });
 
-setupCounter(document.querySelector('#counter'), (counter) => {
-  window.Mezon.WebView.postEvent('COUNTER', { counter });
+window.Mezon.WebView.postEvent(MezonWebViewEvent.SEND_BOT_ID, { appId: "1975539057135980544" });
+window.Mezon.WebView.onEvent(MezonAppEvent.USER_HASH_INFO, (event, eventData) => {
+  console.log("Event:", event);
+  console.log("User Info:", eventData);
+});
+
+setupCounter(document.querySelector("#counter"), (counter) => {
+  window.Mezon.WebView.postEvent("COUNTER", { counter });
 });
