@@ -38,7 +38,6 @@ export class MezonWebView implements IMezonWebView {
     if (!callback) {
       callback = function () {};
     }
-    console.log('[Mezon.WebView] > postEvent', eventType, eventData);
 
     if (this.isIframe) {
       try {
@@ -57,7 +56,6 @@ export class MezonWebView implements IMezonWebView {
   }
 
   public receiveEvent<T>(eventType: MezonAppEvent, eventData: T): void {
-    console.log('[Mezon.WebView] < receiveEvent', eventType, eventData);
     this.callEventCallbacks<T>(
       eventType,
       function (callback: MezonEventHandler<T>) {
